@@ -1,0 +1,6 @@
+Validation_Check,Expected_Result,Actual_Result,Status
+Sales record count,80,80,PASS
+Python vs SQL KPI reconciliation,8,8,PASS
+Missing sales records,0,0,PASS
+Mismatched sales records,0,0,PASS
+Fully matched sales records,80,80,PASS

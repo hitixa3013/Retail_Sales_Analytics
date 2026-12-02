@@ -1,0 +1,32 @@
+# Python temporary files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+SQLpass.sql
+
+# Temporary files
+*.tmp
+*.log
+~$*
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+
+# Exclude unreviewed ADF configuration exports
+adf/

@@ -1,0 +1,926 @@
+{
+  "description": "Review-only export of pipeline and dataset definitions; linked services and runtime credentials omitted. Python controls end-to-end orchestration.",
+  "resources": [
+    {
+      "name": "[concat(parameters('factoryName'), '/ds_raw_csv')]",
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "ls_azure_blob_storage",
+          "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "Binary",
+        "typeProperties": {
+          "location": {
+            "type": "AzureBlobStorageLocation",
+            "container": "raw"
+          }
+        }
+      },
+      "dependsOn": [
+        "[concat(variables('factoryId'), '/linkedServices/ls_azure_blob_storage')]"
+      ]
+    },
+    {
+      "name": "[concat(parameters('factoryName'), '/ds_source_csv')]",
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "ls_azure_blob_storage",
+          "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "Binary",
+        "typeProperties": {
+          "location": {
+            "type": "AzureBlobStorageLocation",
+            "container": "source"
+          }
+        }
+      },
+      "dependsOn": [
+        "[concat(variables('factoryId'), '/linkedServices/ls_azure_blob_storage')]"
+      ]
+    },
+    {
+      "name": "[concat(parameters('factoryName'), '/ds_cleaned_stores')]",
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "ls_azure_blob_storage",
+          "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "DelimitedText",
+        "typeProperties": {
+          "location": {
+            "type": "AzureBlobStorageLocation",
+            "fileName": "stores_cleaned.csv",
+            "container": "cleaned"
+          },
+          "columnDelimiter": ",",
+          "escapeChar": "\\",
+          "firstRowAsHeader": true,
+          "quoteChar": "\""
+        },
+        "schema": [
+          {
+            "name": "store_id",
+            "type": "String"
+          },
+          {
+            "name": "store_name",
+            "type": "String"
+          },
+          {
+            "name": "city",
+            "type": "String"
+          }
+        ]
+      },
+      "dependsOn": [
+        "[concat(variables('factoryId'), '/linkedServices/ls_azure_blob_storage')]"
+      ]
+    },
+    {
+      "name": "[concat(parameters('factoryName'), '/ds_cleaned_sales')]",
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "ls_azure_blob_storage",
+          "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "DelimitedText",
+        "typeProperties": {
+          "location": {
+            "type": "AzureBlobStorageLocation",
+            "fileName": "sales_cleaned.csv",
+            "container": "cleaned"
+          },
+          "columnDelimiter": ",",
+          "escapeChar": "\\",
+          "firstRowAsHeader": true,
+          "quoteChar": "\""
+        },
+        "schema": [
+          {
+            "name": "sale_id",
+            "type": "String"
+          },
+          {
+            "name": "order_id",
+            "type": "String"
+          },
+          {
+            "name": "sale_date",
+            "type": "String"
+          },
+          {
+            "name": "product_id",
+            "type": "String"
+          },
+          {
+            "name": "store_id",
+            "type": "String"
+          },
+          {
+            "name": "quantity",
+            "type": "String"
+          },
+          {
+            "name": "unit_price",
+            "type": "String"
+          },
+          {
+            "name": "sales_amount",
+            "type": "String"
+          },
+          {
+            "name": "gross_amount",
+            "type": "String"
+          },
+          {
+            "name": "discount_amount",
+            "type": "String"
+          },
+          {
+            "name": "discount_percentage",
+            "type": "String"
+          }
+        ]
+      },
+      "dependsOn": [
+        "[concat(variables('factoryId'), '/linkedServices/ls_azure_blob_storage')]"
+      ]
+    },
+    {
+      "name": "[concat(parameters('factoryName'), '/ds_cleaned_products')]",
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "ls_azure_blob_storage",
+          "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "DelimitedText",
+        "typeProperties": {
+          "location": {
+            "type": "AzureBlobStorageLocation",
+            "fileName": "products_cleaned.csv",
+            "container": "cleaned"
+          },
+          "columnDelimiter": ",",
+          "escapeChar": "\\",
+          "firstRowAsHeader": true,
+          "quoteChar": "\""
+        },
+        "schema": [
+          {
+            "name": "product_id",
+            "type": "String"
+          },
+          {
+            "name": "category",
+            "type": "String"
+          },
+          {
+            "name": "product_name",
+            "type": "String"
+          },
+          {
+            "name": "unit_price",
+            "type": "String"
+          }
+        ]
+      },
+      "dependsOn": [
+        "[concat(variables('factoryId'), '/linkedServices/ls_azure_blob_storage')]"
+      ]
+    },
+    {
+      "name": "[concat(parameters('factoryName'), '/ds_sql_stg_product')]",
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "ls_sql_retail_dw",
+          "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "SqlServerTable",
+        "schema": [
+          {
+            "name": "product_id",
+            "type": "varchar"
+          },
+          {
+            "name": "category",
+            "type": "varchar"
+          },
+          {
+            "name": "product_name",
+            "type": "varchar"
+          },
+          {
+            "name": "unit_price",
+            "type": "decimal",
+            "precision": 12,
+            "scale": 2
+          }
+        ],
+        "typeProperties": {
+          "schema": "dbo",
+          "table": "StgProduct"
+        }
+      },
+      "dependsOn": [
+        "[concat(variables('factoryId'), '/linkedServices/ls_sql_retail_dw')]"
+      ]
+    },
+    {
+      "name": "[concat(parameters('factoryName'), '/ds_sql_stg_sales')]",
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "ls_sql_retail_dw",
+          "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "SqlServerTable",
+        "schema": [
+          {
+            "name": "sale_id",
+            "type": "varchar"
+          },
+          {
+            "name": "order_id",
+            "type": "varchar"
+          },
+          {
+            "name": "sale_date",
+            "type": "date"
+          },
+          {
+            "name": "product_id",
+            "type": "varchar"
+          },
+          {
+            "name": "store_id",
+            "type": "varchar"
+          },
+          {
+            "name": "quantity",
+            "type": "int",
+            "precision": 10
+          },
+          {
+            "name": "unit_price",
+            "type": "decimal",
+            "precision": 12,
+            "scale": 2
+          },
+          {
+            "name": "sales_amount",
+            "type": "decimal",
+            "precision": 14,
+            "scale": 2
+          },
+          {
+            "name": "gross_amount",
+            "type": "decimal",
+            "precision": 14,
+            "scale": 2
+          },
+          {
+            "name": "discount_amount",
+            "type": "decimal",
+            "precision": 14,
+            "scale": 2
+          },
+          {
+            "name": "discount_percentage",
+            "type": "decimal",
+            "precision": 5,
+            "scale": 2
+          }
+        ],
+        "typeProperties": {
+          "schema": "dbo",
+          "table": "StgSales"
+        }
+      },
+      "dependsOn": [
+        "[concat(variables('factoryId'), '/linkedServices/ls_sql_retail_dw')]"
+      ]
+    },
+    {
+      "name": "[concat(parameters('factoryName'), '/ds_sql_stg_store')]",
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "properties": {
+        "linkedServiceName": {
+          "referenceName": "ls_sql_retail_dw",
+          "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "SqlServerTable",
+        "schema": [
+          {
+            "name": "store_id",
+            "type": "varchar"
+          },
+          {
+            "name": "store_name",
+            "type": "varchar"
+          },
+          {
+            "name": "city",
+            "type": "varchar"
+          }
+        ],
+        "typeProperties": {
+          "schema": "dbo",
+          "table": "StgStore"
+        }
+      },
+      "dependsOn": [
+        "[concat(variables('factoryId'), '/linkedServices/ls_sql_retail_dw')]"
+      ]
+    },
+    {
+      "name": "[concat(parameters('factoryName'), '/pl_retail_ingestion')]",
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "apiVersion": "2018-06-01",
+      "properties": {
+        "activities": [
+          {
+            "name": "Copy_Source_To_Raw",
+            "type": "Copy",
+            "dependsOn": [],
+            "policy": {
+              "timeout": "0.12:00:00",
+              "retry": 0,
+              "retryIntervalInSeconds": 30,
+              "secureOutput": false,
+              "secureInput": false
+            },
+            "userProperties": [],
+            "typeProperties": {
+              "source": {
+                "type": "BinarySource",
+                "storeSettings": {
+                  "type": "AzureBlobStorageReadSettings",
+                  "recursive": false,
+                  "wildcardFileName": "*.csv",
+                  "deleteFilesAfterCompletion": false
+                },
+                "formatSettings": {
+                  "type": "BinaryReadSettings"
+                }
+              },
+              "sink": {
+                "type": "BinarySink",
+                "storeSettings": {
+                  "type": "AzureBlobStorageWriteSettings",
+                  "copyBehavior": "PreserveHierarchy"
+                }
+              },
+              "enableStaging": false
+            },
+            "inputs": [
+              {
+                "referenceName": "ds_source_csv",
+                "type": "DatasetReference",
+                "parameters": {}
+              }
+            ],
+            "outputs": [
+              {
+                "referenceName": "ds_raw_csv",
+                "type": "DatasetReference",
+                "parameters": {}
+              }
+            ]
+          }
+        ],
+        "policy": {
+          "elapsedTimeMetric": {}
+        },
+        "annotations": [],
+        "lastPublishTime": "2026-11-30T18:26:46Z"
+      },
+      "dependsOn": [
+        "[concat(variables('factoryId'), '/datasets/ds_source_csv')]",
+        "[concat(variables('factoryId'), '/datasets/ds_raw_csv')]"
+      ]
+    },
+    {
+      "name": "[concat(parameters('factoryName'), '/pl_retail_master')]",
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "apiVersion": "2018-06-01",
+      "properties": {
+        "activities": [
+          {
+            "name": "Execute_Ingestion",
+            "description": "Executes the retail ingestion pipeline to copy source CSV files into raw storage.",
+            "type": "ExecutePipeline",
+            "dependsOn": [],
+            "policy": {
+              "secureInput": false
+            },
+            "userProperties": [],
+            "typeProperties": {
+              "pipeline": {
+                "referenceName": "pl_retail_ingestion",
+                "type": "PipelineReference"
+              },
+              "waitOnCompletion": true,
+              "parameters": {}
+            }
+          }
+        ],
+        "policy": {
+          "elapsedTimeMetric": {}
+        },
+        "annotations": [],
+        "lastPublishTime": "2026-12-01T08:47:20Z"
+      },
+      "dependsOn": [
+        "[concat(variables('factoryId'), '/pipelines/pl_retail_ingestion')]"
+      ]
+    },
+    {
+      "name": "[concat(parameters('factoryName'), '/pl_retail_load_staging')]",
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "apiVersion": "2018-06-01",
+      "properties": {
+        "description": "Loads cleaned retail CSV files from Azure Blob Storage into SQL Server staging tables.",
+        "activities": [
+          {
+            "name": "Copy_Products_To_Staging",
+            "type": "Copy",
+            "dependsOn": [],
+            "policy": {
+              "timeout": "0.12:00:00",
+              "retry": 0,
+              "retryIntervalInSeconds": 30,
+              "secureOutput": false,
+              "secureInput": false
+            },
+            "userProperties": [],
+            "typeProperties": {
+              "source": {
+                "type": "DelimitedTextSource",
+                "storeSettings": {
+                  "type": "AzureBlobStorageReadSettings",
+                  "recursive": true,
+                  "enablePartitionDiscovery": false
+                },
+                "formatSettings": {
+                  "type": "DelimitedTextReadSettings"
+                }
+              },
+              "sink": {
+                "type": "SqlServerSink",
+                "preCopyScript": "-- Clear previous product staging records\n\nDELETE FROM dbo.StgProduct;",
+                "writeBehavior": "insert",
+                "sqlWriterUseTableLock": false
+              },
+              "enableStaging": false,
+              "translator": {
+                "type": "TabularTranslator",
+                "mappings": [
+                  {
+                    "source": {
+                      "name": "product_id",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "product_id",
+                      "type": "String",
+                      "physicalType": "varchar"
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "category",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "category",
+                      "type": "String",
+                      "physicalType": "varchar"
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "product_name",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "product_name",
+                      "type": "String",
+                      "physicalType": "varchar"
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "unit_price",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "unit_price",
+                      "type": "Decimal",
+                      "physicalType": "decimal",
+                      "scale": 2,
+                      "precision": 12
+                    }
+                  }
+                ],
+                "typeConversion": true,
+                "typeConversionSettings": {
+                  "allowDataTruncation": true,
+                  "treatBooleanAsNumber": false
+                }
+              }
+            },
+            "inputs": [
+              {
+                "referenceName": "ds_cleaned_products",
+                "type": "DatasetReference",
+                "parameters": {}
+              }
+            ],
+            "outputs": [
+              {
+                "referenceName": "ds_sql_stg_product",
+                "type": "DatasetReference",
+                "parameters": {}
+              }
+            ]
+          },
+          {
+            "name": "Copy_Stores_To_Staging",
+            "type": "Copy",
+            "dependsOn": [
+              {
+                "activity": "Copy_Products_To_Staging",
+                "dependencyConditions": [
+                  "Succeeded"
+                ]
+              }
+            ],
+            "policy": {
+              "timeout": "0.12:00:00",
+              "retry": 0,
+              "retryIntervalInSeconds": 30,
+              "secureOutput": false,
+              "secureInput": false
+            },
+            "userProperties": [],
+            "typeProperties": {
+              "source": {
+                "type": "DelimitedTextSource",
+                "storeSettings": {
+                  "type": "AzureBlobStorageReadSettings",
+                  "recursive": true,
+                  "enablePartitionDiscovery": false
+                },
+                "formatSettings": {
+                  "type": "DelimitedTextReadSettings"
+                }
+              },
+              "sink": {
+                "type": "SqlServerSink",
+                "preCopyScript": "-- Clear previous store staging records\n\nDELETE FROM dbo.StgStore;",
+                "writeBehavior": "insert",
+                "sqlWriterUseTableLock": false
+              },
+              "enableStaging": false,
+              "translator": {
+                "type": "TabularTranslator",
+                "mappings": [
+                  {
+                    "source": {
+                      "name": "store_id",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "store_id",
+                      "type": "String",
+                      "physicalType": "varchar"
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "store_name",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "store_name",
+                      "type": "String",
+                      "physicalType": "varchar"
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "city",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "city",
+                      "type": "String",
+                      "physicalType": "varchar"
+                    }
+                  }
+                ],
+                "typeConversion": true,
+                "typeConversionSettings": {
+                  "allowDataTruncation": true,
+                  "treatBooleanAsNumber": false
+                }
+              }
+            },
+            "inputs": [
+              {
+                "referenceName": "ds_cleaned_stores",
+                "type": "DatasetReference",
+                "parameters": {}
+              }
+            ],
+            "outputs": [
+              {
+                "referenceName": "ds_sql_stg_store",
+                "type": "DatasetReference",
+                "parameters": {}
+              }
+            ]
+          },
+          {
+            "name": "Copy_Sales_To_Staging",
+            "type": "Copy",
+            "dependsOn": [
+              {
+                "activity": "Copy_Stores_To_Staging",
+                "dependencyConditions": [
+                  "Succeeded"
+                ]
+              }
+            ],
+            "policy": {
+              "timeout": "0.12:00:00",
+              "retry": 0,
+              "retryIntervalInSeconds": 30,
+              "secureOutput": false,
+              "secureInput": false
+            },
+            "userProperties": [],
+            "typeProperties": {
+              "source": {
+                "type": "DelimitedTextSource",
+                "storeSettings": {
+                  "type": "AzureBlobStorageReadSettings",
+                  "recursive": true,
+                  "enablePartitionDiscovery": false
+                },
+                "formatSettings": {
+                  "type": "DelimitedTextReadSettings"
+                }
+              },
+              "sink": {
+                "type": "SqlServerSink",
+                "preCopyScript": "-- Clear previous sales staging records\n\nDELETE FROM dbo.StgSales;",
+                "writeBehavior": "insert",
+                "sqlWriterUseTableLock": false
+              },
+              "enableStaging": false,
+              "translator": {
+                "type": "TabularTranslator",
+                "mappings": [
+                  {
+                    "source": {
+                      "name": "sale_id",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "sale_id",
+                      "type": "String",
+                      "physicalType": "varchar"
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "order_id",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "order_id",
+                      "type": "String",
+                      "physicalType": "varchar"
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "sale_date",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "sale_date",
+                      "type": "Date",
+                      "physicalType": "date"
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "product_id",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "product_id",
+                      "type": "String",
+                      "physicalType": "varchar"
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "store_id",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "store_id",
+                      "type": "String",
+                      "physicalType": "varchar"
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "quantity",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "quantity",
+                      "type": "Int32",
+                      "physicalType": "int"
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "unit_price",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "unit_price",
+                      "type": "Decimal",
+                      "physicalType": "decimal",
+                      "scale": 2,
+                      "precision": 12
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "sales_amount",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "sales_amount",
+                      "type": "Decimal",
+                      "physicalType": "decimal",
+                      "scale": 2,
+                      "precision": 14
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "gross_amount",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "gross_amount",
+                      "type": "Decimal",
+                      "physicalType": "decimal",
+                      "scale": 2,
+                      "precision": 14
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "discount_amount",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "discount_amount",
+                      "type": "Decimal",
+                      "physicalType": "decimal",
+                      "scale": 2,
+                      "precision": 14
+                    }
+                  },
+                  {
+                    "source": {
+                      "name": "discount_percentage",
+                      "type": "String",
+                      "physicalType": "String"
+                    },
+                    "sink": {
+                      "name": "discount_percentage",
+                      "type": "Decimal",
+                      "physicalType": "decimal",
+                      "scale": 2,
+                      "precision": 5
+                    }
+                  }
+                ],
+                "typeConversion": true,
+                "typeConversionSettings": {
+                  "allowDataTruncation": true,
+                  "treatBooleanAsNumber": false
+                }
+              }
+            },
+            "inputs": [
+              {
+                "referenceName": "ds_cleaned_sales",
+                "type": "DatasetReference",
+                "parameters": {}
+              }
+            ],
+            "outputs": [
+              {
+                "referenceName": "ds_sql_stg_sales",
+                "type": "DatasetReference",
+                "parameters": {}
+              }
+            ]
+          },
+          {
+            "name": "Execute_Warehouse_Load",
+            "description": "Loads dimension and fact tables into Retail_DW",
+            "type": "SqlServerStoredProcedure",
+            "dependsOn": [
+              {
+                "activity": "Copy_Sales_To_Staging",
+                "dependencyConditions": [
+                  "Succeeded"
+                ]
+              }
+            ],
+            "policy": {
+              "timeout": "0.12:00:00",
+              "retry": 0,
+              "retryIntervalInSeconds": 30,
+              "secureOutput": false,
+              "secureInput": false
+            },
+            "userProperties": [],
+            "typeProperties": {
+              "storedProcedureName": "[[dbo].[usp_Load_Retail_Warehouse]"
+            },
+            "linkedServiceName": {
+              "referenceName": "ls_sql_retail_dw",
+              "type": "LinkedServiceReference"
+            }
+          }
+        ],
+        "policy": {
+          "elapsedTimeMetric": {}
+        },
+        "annotations": [],
+        "lastPublishTime": "2026-12-01T18:37:08Z"
+      },
+      "dependsOn": [
+        "[concat(variables('factoryId'), '/datasets/ds_cleaned_products')]",
+        "[concat(variables('factoryId'), '/datasets/ds_sql_stg_product')]",
+        "[concat(variables('factoryId'), '/datasets/ds_cleaned_stores')]",
+        "[concat(variables('factoryId'), '/datasets/ds_sql_stg_store')]",
+        "[concat(variables('factoryId'), '/datasets/ds_cleaned_sales')]",
+        "[concat(variables('factoryId'), '/datasets/ds_sql_stg_sales')]",
+        "[concat(variables('factoryId'), '/linkedServices/ls_sql_retail_dw')]"
+      ]
+    }
+  ]
+}

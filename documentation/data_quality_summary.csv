@@ -1,0 +1,11 @@
+Validation Check,Records Found
+Non-positive Quantity,0
+Non-positive Unit Price,0
+Non-positive Sales Amount,0
+Non-positive Product Price,0
+Missing or Invalid Sale Dates,0
+Invalid Product IDs,0
+Invalid Store IDs,0
+Sales Amount Differences,56
+Product Price Mismatches,0
+Unmatched Master Prices,0

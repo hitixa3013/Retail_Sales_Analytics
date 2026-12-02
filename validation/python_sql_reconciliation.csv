@@ -1,0 +1,9 @@
+Metric,Python_Value,SQL_Value,Difference,Status
+Average Order Value,825.78,825.78,0.0,PASS
+Discount Rate,5.6,5.6,0.0,PASS
+Gross Revenue,27116.52,27116.52,0.0,PASS
+Sales Records,80.0,80.0,0.0,PASS
+Total Discount,1517.33,1517.33,0.0,PASS
+Total Orders,31.0,31.0,0.0,PASS
+Total Revenue,25599.19,25599.19,0.0,PASS
+Total Units Sold,249.0,249.0,0.0,PASS

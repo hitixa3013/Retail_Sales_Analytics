@@ -1,0 +1,4 @@
+Dataset,Total Rows,Total Columns,Missing Values,Duplicate Rows,Duplicate IDs
+Sales,80,8,0,0,0
+Products,10,4,0,0,0
+Stores,4,3,0,0,0

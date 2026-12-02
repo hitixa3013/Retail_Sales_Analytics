@@ -1,0 +1,8 @@
+pandas
+numpy
+notebook
+ipykernel
+azure-identity
+azure-storage-blob
+azure-mgmt-datafactory
+pyodbc

@@ -1,0 +1,6 @@
+Stage,Status,Run_ID
+ADF Ingestion,SUCCESS,cb72f5a7-ee46-11f1-af7e-cf1f1b922dd2
+Raw Data Download,SUCCESS,-
+Python Transformation,SUCCESS,-
+Cleaned Data Upload,SUCCESS,-
+Warehouse Loading,SUCCESS,f9d2c519-ee46-11f1-aa5e-cf1f1b922dd2
